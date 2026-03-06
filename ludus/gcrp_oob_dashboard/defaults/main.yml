@@ -1,0 +1,11 @@
+---
+# Role variables should all be prefaced with the name of the role to avoid
+# name conflicts with other roles
+ludus_gcrp_oob_dashboard_install_dir: "/opt/oob-dashboard"
+ludus_gcrp_oob_dashboard_port: 80
+ludus_gcrp_oob_overseer_port: 18080
+
+# IPs for components (to be overridden in range config)
+ludus_gcrp_oob_river_ip: "10.3.20.10"
+ludus_gcrp_oob_vat_ip: "10.3.20.11"
+ludus_gcrp_oob_shaper_ip: "10.3.20.12"

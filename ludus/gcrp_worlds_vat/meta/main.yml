@@ -1,0 +1,27 @@
+dependencies: []
+
+galaxy_info:
+  role_name: gcrp_worlds_vat
+  author: fcrh
+  description: An Ansible Role that installs the GCRP Vat simulation.
+  company: ""
+  license: MIT
+  min_ansible_version: "2.10"
+  platforms:
+    - name: Debian
+      versions:
+        - buster
+        - bullseye
+        - bookworm
+    - name: Ubuntu
+      versions:
+        - bionic
+        - focal
+        - jammy
+  galaxy_tags:
+    - simulation
+    - scada
+    - vat
+    - ludus
+
+collections: []

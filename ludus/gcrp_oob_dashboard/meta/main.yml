@@ -1,0 +1,28 @@
+---
+dependencies: []
+
+galaxy_info:
+  role_name: gcrp_oob_dashboard
+  author: fcrh
+  description: An Ansible Role that installs the GCRP Out-Of-Band Dashboard and Overseer service.
+  company: ""
+  license: MIT
+  min_ansible_version: "2.10"
+  platforms:
+    - name: Debian
+      versions:
+        - buster
+        - bullseye
+        - bookworm
+    - name: Ubuntu
+      versions:
+        - bionic
+        - focal
+        - jammy
+  galaxy_tags:
+    - dashboard
+    - scada
+    - oob
+    - ludus
+
+collections: []

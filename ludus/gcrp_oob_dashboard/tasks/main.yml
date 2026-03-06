@@ -1,0 +1,75 @@
+- name: Create installation directory
+  ansible.builtin.file:
+    path: "{{ ludus_gcrp_oob_dashboard_install_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Create overseer directory
+  ansible.builtin.file:
+    path: "{{ ludus_gcrp_oob_dashboard_install_dir }}/overseer"
+    state: directory
+    mode: "0755"
+
+- name: Copy dashboard files
+  ansible.builtin.copy:
+    src: dashboard
+    dest: "{{ ludus_gcrp_oob_dashboard_install_dir }}/"
+    mode: "0644"
+
+- name: Copy overseer binary
+  ansible.builtin.copy:
+    src: overseer
+    dest: "{{ ludus_gcrp_oob_dashboard_install_dir }}/overseer/overseer"
+    mode: "0755"
+
+- name: Template overseer config
+  ansible.builtin.template:
+    src: overseer_config.yml.j2
+    dest: "{{ ludus_gcrp_oob_dashboard_install_dir }}/overseer/config.yml"
+    mode: "0644"
+
+- name: Create overseer systemd service
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/overseer.service
+    content: |
+      [Unit]
+      Description=GCRP Factory Overseer Service
+      After=network.target
+
+      [Service]
+      Type=simple
+      WorkingDirectory={{ ludus_gcrp_oob_dashboard_install_dir }}/overseer
+      ExecStart={{ ludus_gcrp_oob_dashboard_install_dir }}/overseer/overseer
+      Restart=always
+
+      [Install]
+      WantedBy=multi-user.target
+    mode: "0644"
+
+- name: Create dashboard systemd service (simple http server)
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/oob-dashboard.service
+    content: |
+      [Unit]
+      Description=GCRP OOB Dashboard Service
+      After=network.target
+
+      [Service]
+      Type=simple
+      WorkingDirectory={{ ludus_gcrp_oob_dashboard_install_dir }}/dashboard
+      ExecStart=/usr/bin/python3 -m http.server {{ ludus_gcrp_oob_dashboard_port }}
+      Restart=always
+
+      [Install]
+      WantedBy=multi-user.target
+    mode: "0644"
+
+- name: Reload systemd and start services
+  ansible.builtin.systemd:
+    daemon_reload: true
+    name: "{{ item }}"
+    state: started
+    enabled: true
+  loop:
+    - overseer
+    - oob-dashboard

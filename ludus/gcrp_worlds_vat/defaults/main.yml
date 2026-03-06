@@ -1,0 +1,15 @@
+---
+# Role variables should all be prefaced with the name of the role to avoid
+# name conflicts with other roles
+ludus_gcrp_worlds_vat_install_dir: "/opt/gcrp/vat"
+ludus_gcrp_worlds_vat_modbus_port: 10503
+ludus_gcrp_worlds_vat_http_port: 18082
+ludus_gcrp_worlds_vat_upstream_url: "http://localhost:18081/status"
+
+# Simulation parameters
+ludus_gcrp_worlds_vat_heat_rate: 2.0
+ludus_gcrp_worlds_vat_cool_rate: 0.5
+ludus_gcrp_worlds_vat_max_temp: 500.0
+ludus_gcrp_worlds_vat_ideal_min_temp: 170.0
+ludus_gcrp_worlds_vat_ideal_max_temp: 190.0
+ludus_gcrp_worlds_vat_tick_ms: 2000

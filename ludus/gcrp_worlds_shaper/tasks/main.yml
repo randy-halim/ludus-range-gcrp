@@ -1,0 +1,42 @@
+- name: Create installation directory
+  ansible.builtin.file:
+    path: "{{ ludus_gcrp_worlds_shaper_install_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Copy shaper binary
+  ansible.builtin.copy:
+    src: shaper
+    dest: "{{ ludus_gcrp_worlds_shaper_install_dir }}/shaper"
+    mode: "0755"
+
+- name: Template shaper config
+  ansible.builtin.template:
+    src: config.yml.j2
+    dest: "{{ ludus_gcrp_worlds_shaper_install_dir }}/config.yml"
+    mode: "0644"
+
+- name: Create shaper systemd service
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/gcrp-simulation-shaper.service
+    content: |
+      [Unit]
+      Description=GCRP Shaper Simulation Service
+      After=network.target
+
+      [Service]
+      Type=simple
+      WorkingDirectory={{ ludus_gcrp_worlds_shaper_install_dir }}
+      ExecStart={{ ludus_gcrp_worlds_shaper_install_dir }}/shaper
+      Restart=always
+
+      [Install]
+      WantedBy=multi-user.target
+    mode: "0644"
+
+- name: Ensure shaper service is started and enabled
+  ansible.builtin.systemd:
+    daemon_reload: true
+    name: gcrp-simulation-shaper
+    state: started
+    enabled: true

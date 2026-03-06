@@ -1,0 +1,42 @@
+- name: Create installation directory
+  ansible.builtin.file:
+    path: "{{ ludus_gcrp_worlds_vat_install_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Copy vat binary
+  ansible.builtin.copy:
+    src: vat
+    dest: "{{ ludus_gcrp_worlds_vat_install_dir }}/vat"
+    mode: "0755"
+
+- name: Template vat config
+  ansible.builtin.template:
+    src: config.yml.j2
+    dest: "{{ ludus_gcrp_worlds_vat_install_dir }}/config.yml"
+    mode: "0644"
+
+- name: Create vat systemd service
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/gcrp-simulation-vat.service
+    content: |
+      [Unit]
+      Description=GCRP Vat Simulation Service
+      After=network.target
+
+      [Service]
+      Type=simple
+      WorkingDirectory={{ ludus_gcrp_worlds_vat_install_dir }}
+      ExecStart={{ ludus_gcrp_worlds_vat_install_dir }}/vat
+      Restart=always
+
+      [Install]
+      WantedBy=multi-user.target
+    mode: "0644"
+
+- name: Ensure vat service is started and enabled
+  ansible.builtin.systemd:
+    daemon_reload: true
+    name: gcrp-simulation-vat
+    state: started
+    enabled: true
