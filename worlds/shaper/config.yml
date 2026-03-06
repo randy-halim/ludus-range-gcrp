@@ -1,0 +1,9 @@
+name: "The Shaper"
+modbus_port: 10504
+http_port: 18083
+simulation:
+  aeration_drain: 0.2 # Quality loss if motor is OFF
+  dispense_volume: 5.0 # Level reduction per trigger
+  fill_rate: 1.0 # Tank fill speed
+  tick_ms: 2000 # Simulation loop interval
+upstream_url: "http://localhost:18082/status"

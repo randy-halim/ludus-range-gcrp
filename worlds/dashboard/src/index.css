@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --font-mono: 'JetBrains Mono', monospace;
+  --color-wonka-pink: #ff00ff;
+  --color-wonka-cyan: #00ffff;
+  --color-wonka-purple: #7000ff;
+  --color-wonka-dark: #0a0a0f;
+
+  --von-background: #0a0a0f;
+  --von-text: #ffffff;
+  --von-card-bg: rgba(10, 10, 15, 0.8);
+  --von-border: #00ffff;
+}
+
+.light {
+  --von-background: #fdf4ff;
+  --von-text: #2d005d;
+  --von-card-bg: rgba(255, 255, 255, 0.9);
+  --von-border: #7000ff;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+}
+
+:root {
+  --wonka-pink: #ff00ff;
+  --wonka-cyan: #00ffff;
+  --wonka-purple: #7000ff;
+  --wonka-dark: #0a0a0f;
+}
+
+body {
+  margin: 0;
+  background-color: var(--von-background);
+  color: var(--von-text);
+  font-family: 'JetBrains Mono', monospace;
+  overflow: hidden;
+  transition: background-color 0.5s, color 0.5s;
+}
+
+/* Vaporwave Grid */
+.vapor-grid {
+  background-image: linear-gradient(to right, var(--wonka-pink) 0.1, transparent 1px),
+    linear-gradient(to bottom, var(--wonka-pink) 0.1, transparent 1px);
+  background-size: 50px 50px;
+  opacity: 0.1;
+  perspective: 500px;
+  position: fixed;
+  bottom: 0;
+  width: 200%;
+  height: 100%;
+  left: -50%;
+  transform: rotateX(60deg);
+  z-index: -1;
+  animation: grid-move 20s linear infinite;
+}
+
+@keyframes grid-move {
+  from {
+    transform: rotateX(60deg) translateY(0);
+  }
+
+  to {
+    transform: rotateX(60deg) translateY(50px);
+  }
+}
+
+/* CRT Scanlines */
+.scanlines::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  z-index: 2;
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+}
+
+/* 2003 Glossy Buttons */
+.glossy-button {
+  background: linear-gradient(to bottom, var(--wonka-pink) 0%, var(--wonka-purple) 50%, #5000cc 51%, var(--wonka-pink) 100%);
+  border-radius: 8px;
+  border: 2px solid white;
+  box-shadow: 0 4px 0 #3a008a, inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+  color: white;
+  transition: all 0.1s;
+}
+
+.glossy-button:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #3a008a;
+}
+
+/* Wonkavision Cards */
+.wonka-card {
+  background: var(--von-card-bg);
+  border: 3px solid var(--von-border);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.2), inset 0 0 10px rgba(0, 255, 255, 0.05);
+  backdrop-filter: blur(5px);
+  transition: background 0.5s, border 0.5s;
+}
