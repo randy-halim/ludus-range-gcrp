@@ -1,0 +1,30 @@
+- name: Install unzip
+  ansible.builtin.package:
+    name: unzip
+    state: present
+
+- name: Create SCADA-LTS installation directory
+  ansible.builtin.file:
+    path: "{{ ludus_gcrp_scadalts_install_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Download SCADA-LTS docker-compose zip
+  ansible.builtin.get_url:
+    url: "{{ ludus_gcrp_scadalts_download_url }}"
+    dest: "{{ ludus_gcrp_scadalts_install_dir }}/docker-compose.yml.zip"
+    mode: "0644"
+
+- name: Unzip SCADA-LTS docker-compose file
+  ansible.builtin.unarchive:
+    src: "{{ ludus_gcrp_scadalts_install_dir }}/docker-compose.yml.zip"
+    dest: "{{ ludus_gcrp_scadalts_install_dir }}"
+    remote_src: true
+
+- name: Start SCADA-LTS via Docker Compose
+  ansible.builtin.command:
+    cmd: "docker compose up -d"
+    chdir: "{{ ludus_gcrp_scadalts_install_dir }}"
+  become: true
+  register: compose_output
+  changed_when: "'Created' in compose_output.stdout or 'Started' in compose_output.stdout or 'Running' in compose_output.stdout"

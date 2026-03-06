@@ -1,0 +1,28 @@
+---
+dependencies: []
+
+galaxy_info:
+  role_name: gcrp_openplc_runtime
+  author: fcrh
+  description: An Ansible Role that installs OpenPLC Runtime natively on Linux.
+  company: ""
+  license: MIT
+  min_ansible_version: "2.10"
+  platforms:
+    - name: Debian
+      versions:
+        - buster
+        - bullseye
+        - bookworm
+    - name: Ubuntu
+      versions:
+        - bionic
+        - focal
+        - jammy
+  galaxy_tags:
+    - plc
+    - openplc
+    - scada
+    - ludus
+
+collections: []

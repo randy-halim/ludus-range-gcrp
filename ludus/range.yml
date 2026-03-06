@@ -1,0 +1,112 @@
+# yaml-language-server: $schema=https://docs.ludus.cloud/schemas/range-config.json
+
+ludus:
+  # --- VLAN 20: Physical Process Simulation (roles TBD) ---
+
+  - vm_name: "{{ range_id }}-river"
+    hostname: "{{ range_id }}-river"
+    template: debian-12-x64-server-template
+    vlan: 20
+    ip_last_octet: 10
+    ram_gb: 2
+    cpus: 2
+    linux: true
+
+  - vm_name: "{{ range_id }}-vat"
+    hostname: "{{ range_id }}-vat"
+    template: debian-12-x64-server-template
+    vlan: 20
+    ip_last_octet: 11
+    ram_gb: 2
+    cpus: 2
+    linux: true
+
+  - vm_name: "{{ range_id }}-shaper"
+    hostname: "{{ range_id }}-shaper"
+    template: debian-12-x64-server-template
+    vlan: 20
+    ip_last_octet: 12
+    ram_gb: 2
+    cpus: 2
+    linux: true
+
+  - vm_name: "{{ range_id }}-overseer"
+    hostname: "{{ range_id }}-overseer"
+    template: debian-12-x64-server-template
+    vlan: 20
+    ip_last_octet: 20
+    ram_gb: 2
+    cpus: 2
+    linux: true
+
+  - vm_name: "{{ range_id }}-lookingglass"
+    hostname: "{{ range_id }}-lookingglass"
+    template: debian-12-x64-server-template
+    vlan: 20
+    ip_last_octet: 21
+    ram_gb: 2
+    cpus: 2
+    linux: true
+
+  # --- VLAN 21: PLC Layer ---
+
+  - vm_name: "{{ range_id }}-plc01"
+    hostname: "{{ range_id }}-plc01"
+    template: debian-12-x64-server-template
+    vlan: 21
+    ip_last_octet: 10
+    ram_gb: 2
+    cpus: 2
+    linux: true
+    roles:
+      - gcrp_openplc_runtime
+
+  - vm_name: "{{ range_id }}-plc02"
+    hostname: "{{ range_id }}-plc02"
+    template: debian-12-x64-server-template
+    vlan: 21
+    ip_last_octet: 11
+    ram_gb: 2
+    cpus: 2
+    linux: true
+    roles:
+      - gcrp_openplc_runtime
+
+  - vm_name: "{{ range_id }}-plc03"
+    hostname: "{{ range_id }}-plc03"
+    template: debian-12-x64-server-template
+    vlan: 21
+    ip_last_octet: 12
+    ram_gb: 2
+    cpus: 2
+    linux: true
+    roles:
+      - gcrp_openplc_runtime
+
+  # --- VLAN 30: HMI/SCADA Layer ---
+
+  - vm_name: "{{ range_id }}-scadalts"
+    hostname: "{{ range_id }}-scadalts"
+    template: debian-12-x64-server-template
+    vlan: 30
+    ip_last_octet: 10
+    ram_gb: 4
+    cpus: 2
+    linux: true
+    roles:
+      - geerlingguy.docker
+      - gcrp_scadalts
+
+  # --- VLAN 31: Historian Layer ---
+
+  - vm_name: "{{ range_id }}-historian"
+    hostname: "{{ range_id }}-historian"
+    template: debian-12-x64-server-template
+    vlan: 31
+    ip_last_octet: 10
+    ram_gb: 4
+    cpus: 2
+    linux: true
+    roles:
+      - geerlingguy.docker
+      - gcrp_scadalts

@@ -1,0 +1,28 @@
+dependencies:
+  - role: geerlingguy.docker
+
+galaxy_info:
+  role_name: gcrp_scadalts
+  author: fcrh
+  description: An Ansible Role that installs SCADA-LTS via Docker Compose.
+  company: ""
+  license: MIT
+  min_ansible_version: "2.10"
+  platforms:
+    - name: Debian
+      versions:
+        - buster
+        - bullseye
+        - bookworm
+    - name: Ubuntu
+      versions:
+        - bionic
+        - focal
+        - jammy
+  galaxy_tags:
+    - scada
+    - scadalts
+    - docker
+    - ludus
+
+collections: []

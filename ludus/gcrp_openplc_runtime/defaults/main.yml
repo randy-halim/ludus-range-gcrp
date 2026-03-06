@@ -1,0 +1,6 @@
+---
+# Role variables should all be prefaced with the name of the role to avoid
+# name conflicts with other roles
+ludus_gcrp_openplc_runtime_git_repo: "https://github.com/Autonomy-Logic/openplc-runtime.git"
+ludus_gcrp_openplc_runtime_dest: "/opt/openplc-runtime"
+ludus_gcrp_openplc_runtime_service_name: "openplc-runtime"

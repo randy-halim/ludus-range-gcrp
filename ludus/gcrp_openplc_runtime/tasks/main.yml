@@ -1,0 +1,29 @@
+---
+- name: Install prerequisites
+  ansible.builtin.package:
+    name:
+      - git
+      - python3
+      - python3-venv
+      - python3-pip
+    state: present
+
+- name: Clone OpenPLC runtime repository
+  ansible.builtin.git:
+    repo: "{{ ludus_gcrp_openplc_runtime_git_repo }}"
+    dest: "{{ ludus_gcrp_openplc_runtime_dest }}"
+    version: main
+    force: true
+
+- name: Run OpenPLC installation script
+  ansible.builtin.command:
+    cmd: "./install.sh"
+    chdir: "{{ ludus_gcrp_openplc_runtime_dest }}"
+    creates: "/etc/systemd/system/{{ ludus_gcrp_openplc_runtime_service_name }}.service"
+  become: true
+
+- name: Ensure OpenPLC service is started and enabled
+  ansible.builtin.systemd:
+    name: "{{ ludus_gcrp_openplc_runtime_service_name }}"
+    state: started
+    enabled: true
