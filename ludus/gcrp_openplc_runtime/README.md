@@ -19,6 +19,12 @@ Available variables are listed below, along with default values (see `defaults/m
     # The name of the systemd service
     ludus_gcrp_openplc_runtime_service_name: "openplc-runtime"
 
+    # Initial bootstrap username
+    ludus_gcrp_openplc_runtime_username: "openplc"
+
+    # Initial bootstrap password
+    ludus_gcrp_openplc_runtime_password: "openplc"
+
 ## Dependencies
 
 None.

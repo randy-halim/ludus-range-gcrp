@@ -27,3 +27,30 @@
     name: "{{ ludus_gcrp_openplc_runtime_service_name }}"
     state: started
     enabled: true
+
+- name: Wait for OpenPLC API to become available
+  ansible.builtin.uri:
+    url: https://localhost:8443/api/create-user
+    method: GET
+    validate_certs: false
+  register: _result
+  until: _result.status is defined
+  retries: 30
+  delay: 5
+  ignore_errors: true
+
+- name: Bootstrap initial OpenPLC user
+  ansible.builtin.uri:
+    url: https://localhost:8443/api/create-user
+    method: POST
+    body_format: json
+    body:
+      username: "{{ ludus_gcrp_openplc_runtime_username }}"
+      password: "{{ ludus_gcrp_openplc_runtime_password }}"
+    validate_certs: false
+    status_code: [200, 201, 409]
+  register: bootstrap_user
+  failed_when:
+    - bootstrap_user.status != 200
+    - bootstrap_user.status != 201
+    - bootstrap_user.status != 409
