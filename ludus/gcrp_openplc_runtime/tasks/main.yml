@@ -34,7 +34,7 @@
     method: GET
     validate_certs: false
   register: _result
-  until: _result.status is defined
+  until: _result.status is defined and _result.status != -1
   retries: 30
   delay: 5
   ignore_errors: true

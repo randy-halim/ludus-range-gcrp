@@ -14,13 +14,13 @@ Available variables are listed below, along with default values (see `defaults/m
     ludus_gcrp_worlds_shaper_install_dir: "/opt/gcrp/shaper"
 
     # Modbus port
-    ludus_gcrp_worlds_shaper_modbus_port: 10504
+    ludus_gcrp_worlds_shaper_modbus_port: 502
 
     # HTTP port
-    ludus_gcrp_worlds_shaper_http_port: 18083
+    ludus_gcrp_worlds_shaper_http_port: 80
 
     # Upstream status URL (Vat)
-    ludus_gcrp_worlds_shaper_upstream_url: "http://localhost:18082/status"
+    ludus_gcrp_worlds_shaper_upstream_url: "http://localhost:80/status"
 
 ## Example Playbook
 

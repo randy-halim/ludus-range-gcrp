@@ -1,8 +1,8 @@
 name: "Factory Overseer"
-http_port: 18080
+http_port: 80
 discovery:
-  river: "http://localhost:18081/status"
-  vat: "http://localhost:18082/status"
-  shaper: "http://localhost:18083/status"
+  river: "http://localhost:80/status"
+  vat: "http://localhost:80/status"
+  shaper: "http://localhost:80/status"
 simulation:
   poll_interval_ms: 500

@@ -14,13 +14,13 @@ Available variables are listed below, along with default values (see `defaults/m
     ludus_gcrp_worlds_vat_install_dir: "/opt/gcrp/vat"
 
     # Modbus port
-    ludus_gcrp_worlds_vat_modbus_port: 10503
+    ludus_gcrp_worlds_vat_modbus_port: 502
 
     # HTTP port
-    ludus_gcrp_worlds_vat_http_port: 18082
+    ludus_gcrp_worlds_vat_http_port: 80
 
     # Upstream status URL (River)
-    ludus_gcrp_worlds_vat_upstream_url: "http://localhost:18081/status"
+    ludus_gcrp_worlds_vat_upstream_url: "http://localhost:80/status"
 
 ## Example Playbook
 

@@ -1,8 +1,8 @@
 name: "Factory Overseer"
 http_port: {{ ludus_gcrp_oob_overseer_port }}
 discovery:
-  river: "http://{{ ludus_gcrp_oob_river_ip }}:18081/status"
-  vat: "http://{{ ludus_gcrp_oob_vat_ip }}:18082/status"
-  shaper: "http://{{ ludus_gcrp_oob_shaper_ip }}:18083/status"
+  river: "http://{{ ludus_gcrp_oob_river_ip }}:{{ ludus_gcrp_oob_river_http_port }}/status"
+  vat: "http://{{ ludus_gcrp_oob_vat_ip }}:{{ ludus_gcrp_oob_vat_http_port }}/status"
+  shaper: "http://{{ ludus_gcrp_oob_shaper_ip }}:{{ ludus_gcrp_oob_shaper_http_port }}/status"
 simulation:
   poll_interval_ms: 500

@@ -17,12 +17,15 @@ Available variables are listed below, along with default values (see `defaults/m
     ludus_gcrp_oob_dashboard_port: 80
 
     # Port for the Overseer API
-    ludus_gcrp_oob_overseer_port: 18080
+    ludus_gcrp_oob_overseer_port: 8080
 
     # IPs for SCADA components to discover
     ludus_gcrp_oob_river_ip: "10.3.20.10"
+    ludus_gcrp_oob_river_http_port: 8080
     ludus_gcrp_oob_vat_ip: "10.3.20.11"
+    ludus_gcrp_oob_vat_http_port: 8080
     ludus_gcrp_oob_shaper_ip: "10.3.20.12"
+    ludus_gcrp_oob_shaper_http_port: 8080
 
 ## Example Playbook
 

@@ -1,6 +1,6 @@
 name: "The Chocolate River"
-modbus_port: 10502
-http_port: 18081
+modbus_port: 502
+http_port: 80
 simulation:
   fill_rate: 0.5 # Units per tick
   bleed_rate: 5.0 # Units per tick when bleeding

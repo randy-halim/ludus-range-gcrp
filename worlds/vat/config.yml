@@ -1,6 +1,6 @@
 name: "The Cooking Vat"
-modbus_port: 10503
-http_port: 18082
+modbus_port: 502
+http_port: 80
 simulation:
   heat_rate: 2.0 # Degrees per tick when steam is ON
   cool_rate: 0.5 # Degrees per tick (natural cooling)
@@ -8,4 +8,4 @@ simulation:
   ideal_min_temp: 170.0 # Recipe target
   ideal_max_temp: 190.0 # Recipe target
   tick_ms: 2000 # Simulation loop interval
-upstream_url: "http://localhost:18081/status"
+upstream_url: "http://localhost:80/status"

@@ -14,10 +14,10 @@ Available variables are listed below, along with default values (see `defaults/m
     ludus_gcrp_worlds_river_install_dir: "/opt/gcrp/river"
 
     # Modbus port
-    ludus_gcrp_worlds_river_modbus_port: 10502
+    ludus_gcrp_worlds_river_modbus_port: 502
 
     # HTTP port
-    ludus_gcrp_worlds_river_http_port: 18081
+    ludus_gcrp_worlds_river_http_port: 80
 
 ## Example Playbook
 
