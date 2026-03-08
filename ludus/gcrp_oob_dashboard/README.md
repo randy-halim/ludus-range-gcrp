@@ -19,6 +19,9 @@ Available variables are listed below, along with default values (see `defaults/m
     # Port for the Overseer API
     ludus_gcrp_oob_overseer_port: 8080
 
+    # IP for the Overseer API (optional, defaults to host IP)
+    ludus_gcrp_oob_overseer_ip: "10.3.20.21"
+
     # IPs for SCADA components to discover
     ludus_gcrp_oob_river_ip: "10.3.20.10"
     ludus_gcrp_oob_river_http_port: 8080

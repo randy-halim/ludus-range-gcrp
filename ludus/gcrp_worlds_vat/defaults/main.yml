@@ -13,3 +13,4 @@ ludus_gcrp_worlds_vat_max_temp: 500.0
 ludus_gcrp_worlds_vat_ideal_min_temp: 170.0
 ludus_gcrp_worlds_vat_ideal_max_temp: 190.0
 ludus_gcrp_worlds_vat_tick_ms: 2000
+ludus_gcrp_worlds_vat_starting_level: 0.0

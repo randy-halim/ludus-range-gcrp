@@ -12,19 +12,29 @@ import (
 )
 
 var (
-	level       float64 = 0.0
-	temperature float64 = 25.0 // Ambient start
-	mu          sync.Mutex
-	config      *common.ProcessConfig
-	mbServer    *common.ModbusServer
+	level         float64 = 0.0
+	startingLevel float64 = 0.0
+	temperature   float64 = 25.0 // Ambient start
+	mu            sync.Mutex
+	config        *common.ProcessConfig
+	mbServer      *common.ModbusServer
 )
 
 func main() {
 	var err error
+	// Load Config
 	config, err = common.LoadConfig("config.yml")
 	if err != nil {
 		log.Fatalf("failed to load config: %v", err)
 	}
+
+	// Set starting level
+	mu.Lock()
+	if sl, ok := config.Simulation["starting_level"]; ok {
+		startingLevel = sl
+	}
+	level = startingLevel
+	mu.Unlock()
 
 	mbServer, err = common.NewModbusServer(config.ModbusPort)
 	if err != nil {
@@ -41,6 +51,7 @@ func main() {
 	}()
 
 	http.HandleFunc("/status", statusHandler)
+	http.HandleFunc("/reset", resetHandler)
 	log.Printf("Starting HTTP API on :%d", config.HTTPPort)
 	log.Fatal(http.ListenAndServe(fmt.Sprintf(":%d", config.HTTPPort), nil))
 }
@@ -139,4 +150,21 @@ func statusHandler(w http.ResponseWriter, r *http.Request) {
 			"Output Valve": mbServer.Server.Coils[3] == 1,
 		},
 	})
+}
+func resetHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	mu.Lock()
+	level = startingLevel
+	temperature = 25.0
+	// Reset actuators
+	for i := range mbServer.Server.Coils {
+		mbServer.Server.Coils[i] = 0
+	}
+	mu.Unlock()
+
+	common.WriteJSON(w, http.StatusOK, map[string]string{"message": "Simulation reset to default values."})
 }

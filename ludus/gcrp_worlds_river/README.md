@@ -19,6 +19,9 @@ Available variables are listed below, along with default values (see `defaults/m
     # HTTP port
     ludus_gcrp_worlds_river_http_port: 80
 
+    # Default starting level
+    ludus_gcrp_worlds_river_starting_level: 0.0
+
 ## Example Playbook
 
 ```yaml

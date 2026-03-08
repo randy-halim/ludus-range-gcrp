@@ -16,6 +16,12 @@
     dest: "{{ ludus_gcrp_oob_dashboard_install_dir }}/"
     mode: "0644"
 
+- name: Template dashboard config
+  ansible.builtin.template:
+    src: dashboard_config.json.j2
+    dest: "{{ ludus_gcrp_oob_dashboard_install_dir }}/dashboard/config.json"
+    mode: "0644"
+
 - name: Copy overseer binary
   ansible.builtin.copy:
     src: overseer

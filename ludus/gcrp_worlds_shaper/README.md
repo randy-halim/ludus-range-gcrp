@@ -16,8 +16,10 @@ Available variables are listed below, along with default values (see `defaults/m
     # Modbus port
     ludus_gcrp_worlds_shaper_modbus_port: 502
 
-    # HTTP port
     ludus_gcrp_worlds_shaper_http_port: 80
+
+    # Default starting level
+    ludus_gcrp_worlds_shaper_starting_level: 0.0
 
     # Upstream status URL (Vat)
     ludus_gcrp_worlds_shaper_upstream_url: "http://localhost:80/status"

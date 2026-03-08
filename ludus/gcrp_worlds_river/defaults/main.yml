@@ -10,3 +10,4 @@ ludus_gcrp_worlds_river_fill_rate: 0.5
 ludus_gcrp_worlds_river_bleed_rate: 5.0
 ludus_gcrp_worlds_river_transfer_rate: 2.0
 ludus_gcrp_worlds_river_tick_ms: 200
+ludus_gcrp_worlds_river_starting_level: 15.0

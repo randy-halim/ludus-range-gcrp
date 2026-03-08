@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://docs.ludus.cloud/schemas/range-config.json
 
 ludus:
-  # --- VLAN 20: Physical Process Simulation (roles TBD) ---
+  # --- VLAN 20: Physical Process Simulation ---
 
   - vm_name: "{{ range_id }}-river"
     hostname: "{{ range_id }}-river"
@@ -11,6 +11,8 @@ ludus:
     ram_gb: 2
     cpus: 2
     linux: true
+    roles:
+      - gcrp_worlds_river
 
   - vm_name: "{{ range_id }}-vat"
     hostname: "{{ range_id }}-vat"
@@ -20,6 +22,10 @@ ludus:
     ram_gb: 2
     cpus: 2
     linux: true
+    roles:
+      - gcrp_worlds_vat
+    role_vars:
+      ludus_gcrp_worlds_vat_upstream_url: "http://10.3.20.10/status"
 
   - vm_name: "{{ range_id }}-shaper"
     hostname: "{{ range_id }}-shaper"
@@ -29,15 +35,10 @@ ludus:
     ram_gb: 2
     cpus: 2
     linux: true
-
-  - vm_name: "{{ range_id }}-overseer"
-    hostname: "{{ range_id }}-overseer"
-    template: debian-12-x64-server-template
-    vlan: 20
-    ip_last_octet: 20
-    ram_gb: 2
-    cpus: 2
-    linux: true
+    roles:
+      - gcrp_worlds_shaper
+    role_vars:
+      ludus_gcrp_worlds_shaper_upstream_url: "http://10.3.20.11/status"
 
   - vm_name: "{{ range_id }}-lookingglass"
     hostname: "{{ range_id }}-lookingglass"
@@ -47,6 +48,16 @@ ludus:
     ram_gb: 2
     cpus: 2
     linux: true
+    roles:
+      - gcrp_oob_dashboard
+    role_vars:
+      ludus_gcrp_oob_river_ip: "10.3.20.10"
+      ludus_gcrp_oob_river_http_port: 80
+      ludus_gcrp_oob_vat_ip: "10.3.20.11"
+      ludus_gcrp_oob_vat_http_port: 80
+      ludus_gcrp_oob_shaper_ip: "10.3.20.12"
+      ludus_gcrp_oob_shaper_http_port: 80
+      ludus_gcrp_oob_overseer_ip: "10.3.20.21"
 
   # --- VLAN 21: PLC Layer ---
 
@@ -94,7 +105,6 @@ ludus:
     cpus: 2
     linux: true
     roles:
-      - geerlingguy.docker
       - gcrp_scadalts
 
   # --- VLAN 31: Historian Layer ---
@@ -108,5 +118,4 @@ ludus:
     cpus: 2
     linux: true
     roles:
-      - geerlingguy.docker
       - gcrp_scadalts

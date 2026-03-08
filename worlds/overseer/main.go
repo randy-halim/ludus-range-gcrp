@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"strings"
 	"sync"
 	"time"
 
@@ -36,6 +37,7 @@ func main() {
 
 	// Aggregator API
 	http.HandleFunc("/api/v1/factory/status", factoryStatusHandler)
+	http.HandleFunc("/api/v1/factory/reset", factoryResetHandler)
 	log.Printf("Starting Overseer API on :%d", config.HTTPPort)
 	log.Fatal(http.ListenAndServe(fmt.Sprintf(":%d", config.HTTPPort), nil))
 }
@@ -93,4 +95,39 @@ func factoryStatusHandler(w http.ResponseWriter, r *http.Request) {
 	mu.Lock()
 	defer mu.Unlock()
 	common.WriteJSON(w, http.StatusOK, state)
+}
+func factoryResetHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method == http.MethodOptions {
+		w.Header().Set("Access-Control-Allow-Origin", "*")
+		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+		w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
+		w.WriteHeader(http.StatusNoContent)
+		return
+	}
+
+	if r.Method != http.MethodPost {
+		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	client := &http.Client{Timeout: 500 * time.Millisecond}
+	var wg sync.WaitGroup
+
+	for name, url := range config.Discovery {
+		// Convert /status to /reset
+		// Assuming URLs end with /status based on overseer_config.yml.j2
+		resetURL := strings.Replace(url, "/status", "/reset", 1)
+
+		wg.Add(1)
+		go func(n string, u string) {
+			defer wg.Done()
+			_, err := client.Post(u, "application/json", nil)
+			if err != nil {
+				log.Printf("failed to reset %s: %v", n, err)
+			}
+		}(name, resetURL)
+	}
+
+	wg.Wait()
+	common.WriteJSON(w, http.StatusOK, map[string]string{"message": "All simulations reset."})
 }

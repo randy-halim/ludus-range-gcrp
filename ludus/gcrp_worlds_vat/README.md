@@ -16,8 +16,10 @@ Available variables are listed below, along with default values (see `defaults/m
     # Modbus port
     ludus_gcrp_worlds_vat_modbus_port: 502
 
-    # HTTP port
     ludus_gcrp_worlds_vat_http_port: 80
+
+    # Default starting level
+    ludus_gcrp_worlds_vat_starting_level: 0.0
 
     # Upstream status URL (River)
     ludus_gcrp_worlds_vat_upstream_url: "http://localhost:80/status"

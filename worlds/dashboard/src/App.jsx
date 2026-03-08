@@ -3,7 +3,8 @@ import axios from 'axios';
 import { Activity, Thermometer, Droplets, Box, ShieldAlert, Layout, Eye, EyeOff, Sun, Moon } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const API_URL = 'http://localhost:18080/api/v1/factory/status';
+// Default for local development
+const DEFAULT_API_URL = 'http://localhost:8080/api/v1/factory/status';
 
 const Dashboard = () => {
   const [data, setData] = useState(null);
@@ -11,11 +12,26 @@ const Dashboard = () => {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isVisualMode, setIsVisualMode] = useState(true);
   const [isLightMode, setIsLightMode] = useState(false);
+  const [apiUrl, setApiUrl] = useState(DEFAULT_API_URL);
+
+  useEffect(() => {
+    const fetchConfig = async () => {
+      try {
+        const res = await axios.get('/config.json');
+        if (res.data && res.data.overseer_url) {
+          setApiUrl(res.data.overseer_url);
+        }
+      } catch (err) {
+        console.warn("Could not load config.json, using default API URL", err);
+      }
+    };
+    fetchConfig();
+  }, []);
 
   useEffect(() => {
     const poll = async () => {
       try {
-        const res = await axios.get(API_URL);
+        const res = await axios.get(apiUrl);
         setData(res.data);
         setError(null);
       } catch (err) {
@@ -26,7 +42,7 @@ const Dashboard = () => {
     poll();
     const interval = setInterval(poll, 1000);
     return () => clearInterval(interval);
-  }, []);
+  }, [apiUrl]);
 
   if (error) {
     return (

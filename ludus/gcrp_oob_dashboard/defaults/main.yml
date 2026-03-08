@@ -4,6 +4,7 @@
 ludus_gcrp_oob_dashboard_install_dir: "/opt/oob-dashboard"
 ludus_gcrp_oob_dashboard_port: 80
 ludus_gcrp_oob_overseer_port: 8080
+ludus_gcrp_oob_overseer_ip: "" # Defaults to ansible_host in template if empty
 
 # IPs for components (to be overridden in range config)
 ludus_gcrp_oob_river_ip: "10.3.20.10"

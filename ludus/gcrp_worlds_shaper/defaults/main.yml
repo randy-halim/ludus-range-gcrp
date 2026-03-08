@@ -11,3 +11,4 @@ ludus_gcrp_worlds_shaper_aeration_drain: 0.2
 ludus_gcrp_worlds_shaper_dispense_volume: 5.0
 ludus_gcrp_worlds_shaper_fill_rate: 1.0
 ludus_gcrp_worlds_shaper_tick_ms: 2000
+ludus_gcrp_worlds_shaper_starting_level: 0.0
